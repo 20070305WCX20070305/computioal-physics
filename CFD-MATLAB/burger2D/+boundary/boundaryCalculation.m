@@ -6,14 +6,26 @@ function [uBoundary, vBoundary] = boundaryCalculation(Nx, Ny, xTotal, yTotal, ti
     xPosition = linspace(0, xTotal, Nx + 2);
     yPosition = linspace(0, yTotal, Ny + 2);
 
-    time_coff = (1 - exp(- time / 0.5));
-    uBoundary(1, 2:end-1) = 1 * time_coff;
-    uBoundary(end, 2:end-1) = 1 * time_coff;
-    uBoundary(2:end-1, 1) = -2 * time_coff;
-    uBoundary(2:end-1, end) = -1 * time_coff;
+    Uj = 2.0;                        % 射流水平速度
+    Vj = 0.5;                        % 射流横向速度
+    yc = 0.5 * yTotal;               % 射流中心线
+    b  = 0.08 * min(xTotal, yTotal); % 射流半宽
+    t0 = 0.2;                        % 平滑启动时间
 
-    vBoundary(1, 2:end-1) = 1 * time_coff;
-    vBoundary(end, 2:end-1) = 1 * time_coff;
-    vBoundary(2:end-1, 1) = -1 * time_coff;
-    vBoundary(2:end-1, end) = 1 * time_coff; 
+    ramp = 1 - exp(-time / t0);
+    jet  = exp(-((yPosition - yc) / b).^2);
+
+    % 左边界：向右上方 (+x,+y) 的射流
+    uBoundary(1, 2:end-1) =  Uj * ramp * jet(2:end-1);
+    vBoundary(1, 2:end-1) =  Vj * ramp * jet(2:end-1);
+
+    % 右边界：向左下方 (-x,-y) 的射流，包含负向速度
+    uBoundary(end, 2:end-1) = -Uj * ramp * jet(2:end-1);
+    vBoundary(end, 2:end-1) = -Vj * ramp * jet(2:end-1);
+
+    % 上下边界：静止固壁
+    uBoundary(2:end-1, 1)   = 0;
+    uBoundary(2:end-1, end) = 0;
+    vBoundary(2:end-1, 1)   = 0;
+    vBoundary(2:end-1, end) = 0;
 end

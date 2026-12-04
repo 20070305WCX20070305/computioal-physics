@@ -11,10 +11,16 @@ function [U, V] = initialize(Nx, Ny, xTotal, yTotal)
 
     [X, Y] = ndgrid(xPosition, yPosition);
 
-    U0 = 0;
-    V0 = 0;
+    Uj = 2.0;                        % 与 boundaryCalculation 保持一致
+    yc = 0.5 * yTotal;               % 射流中心线
+    b  = 0.08 * min(xTotal, yTotal); % 射流半宽
 
-    U(:, :, 1) = U_boundary + U0;
+    jet = exp(-((Y - yc) / b).^2);
+
+    % 很小的横向扰动，破坏完全对称；左右边界上 sin(0)=sin(2*pi)=0
+    V0 = 0.05 * Uj * jet .* sin(2 * pi * X / xTotal);
+
+    U(:, :, 1) = U_boundary;
     V(:, :, 1) = V_boundary + V0;
 
 end

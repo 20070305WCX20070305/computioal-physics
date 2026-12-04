@@ -1,5 +1,5 @@
 function visualization(U, V, target_index, plot_func, time)
-    tempMatrix = U(:, :, target_index) .^ 2 + V(:, :, target_index) .^ 2;
+    tempMatrix = sqrt(U(:, :, target_index) .^ 2 + V(:, :, target_index) .^ 2);
 
     tempMatrix(1, 1) = tempMatrix(1, 2) + tempMatrix(2, 1) - tempMatrix(2, 2);
     tempMatrix(1, end) = tempMatrix(1, end-1) + tempMatrix(2, end) - tempMatrix(2, end-1);
