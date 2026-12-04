@@ -64,6 +64,7 @@ y_position = linspace(0, yTotal, Ny+2);
 
 figure;
 func = imagesc(x_position, y_position, velocityAbs(:, :, 1));
+colormap("turbo")
 colorbar; 
 clim([min(velocityAbs(:)), max(velocityAbs(:))]);
 axis image tight;
@@ -84,10 +85,10 @@ function U = boundaryConditionU(U, Nx, Ny, Nt, xTotal, yTotal, timeTotal)
     [yGrid, ~] = ndgrid(y, t);        % 输出 Ny+2 * Nt
 
     % 修改边界条件注意修改函数句柄
-    U(1, :, :) = 1.0;
+    U(1, :, :) = 4.0;
 
     % 右边界：出流（为了满足狄利克雷条件，给定相同的出流速度）
-    U(end, :, :) = 1.0;
+    U(end, :, :) = 4.0;
 
     % 上下边界：无滑移壁面
     U(:, 1, :)   = 0;
@@ -112,7 +113,7 @@ function V = BoundaryConditionV(V, Nx, Ny, Nt, xTotal, yTotal, timeTotal)
     % 下边界：中心脉冲射流
     % 注意：你的脉冲表达式由于 sin 的原因，会在 t=0.3, 0.9, 1.5... 周期性发作
     % 这里加一个平滑启动，防止 t=0 时产生突变
-    pulse = exp(-(2 * sin(5 * (t-0.3))).^2);   
+    pulse = exp(-(2 * sin(6 * (t-0.3))).^2);   
     startup = 1 - exp(-t/0.1); % 平滑启动
 
     % 因为 xGrid 尺寸是 (Nx+2, Nt)，直接赋值即可
