@@ -2,13 +2,13 @@ clear; clc; close all;
 
 %% parameters
 
-xTotal = 1; yTotal = 1; timeTotal = 5;
+xTotal = 1; yTotal = 1; timeTotal = 4.5;
 
 Nx = 80; Ny = 80; Nt = 10000;
 
 colorMin = 0; colorMax = 2.2;
 
-nu = 0.01;
+nu = 0.02;
 
 dx = xTotal / (Nx + 1); 
 dy = yTotal / (Ny + 1); 
