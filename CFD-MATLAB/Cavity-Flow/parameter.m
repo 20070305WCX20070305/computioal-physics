@@ -4,19 +4,22 @@ function par = parameter()
     par.yTotal = 1;
     par.timeTotal = 3; 
 
-    par.Nx = 80;
-    par.Ny = 80;
+    par.Nx = 100;
+    par.Ny = 100;
     par.Nt = 1000;
 
     % Poisson 方程求解
-    par.workingPrecision = 1e-4;
+    par.workingPrecision = 1e-5;
 
     % 实时绘图模式: "close" 不画图， "U" 画x速度热图， "V" 画y速度热图， "UV" 画速率分布图
-    par.plotMode = "UV";
+    par.plotMode = "UV"; % UV 模式将 colorMin 调为0
 
-    par.colorMin = -1.2;
+    par.colorMin = 0;
     par.colorMax = 1.2;
-    par.colorMap = "turbo";
+    par.colorMap = "close";
+
+    % 数据存储
+    par.saveDataBool = true;
 
     %% 
 

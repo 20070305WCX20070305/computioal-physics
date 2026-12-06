@@ -1,4 +1,4 @@
-function poissonSolver(pressure, b, dx, dy, workingPrecession)
+function pressureNew = poissonSolver(pressure, b, dx, dy, workingPrecession)
 
     pressure = repmat(pressure, 1, 1, 2);
 
@@ -43,5 +43,5 @@ function poissonSolver(pressure, b, dx, dy, workingPrecession)
         historyIndex = 2;
     end
 
-    pressure = pressure(:, :, currentIndex);
+    pressureNew = pressure(:, :, currentIndex);
 end

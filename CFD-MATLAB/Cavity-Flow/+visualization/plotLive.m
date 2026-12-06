@@ -1,8 +1,10 @@
 function plotLive(U, V, plotFunction, plotMode, currentTime, timeTotal);
-    [A, message] = distribution(U, V, plotMode);
-    set(plotFunction, 'CData', A);
-    title(sprintf("%s\n运行时间: %f / %f", message, currentTime, timeTotal));
-    drawnow;
+    if plotMode ~= "close"
+        [A, message] = distribution(U, V, plotMode);
+        set(plotFunction, 'CData', A);
+        title(sprintf("%s\n运行时间: %f / %f", message, currentTime, timeTotal));
+        drawnow;
+    end
 end
 
 function [A, message] = distribution(U, V, plotMode)
