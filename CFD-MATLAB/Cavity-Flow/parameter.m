@@ -11,6 +11,15 @@ function par = parameter()
     % Poisson 方程求解
     par.workingPrecision = 1e-4;
 
+    % 实时绘图模式: "close" 不画图， "U" 画x速度热图， "V" 画y速度热图， "UV" 画速率分布图
+    par.plotMode = "UV";
+
+    par.colorMin = -1.2;
+    par.colorMax = 1.2;
+    par.colorMap = "turbo";
+
+    %% 
+
     % 流体性质
     par.nu = 0.01;
     par.rho = 1.0;
@@ -18,11 +27,13 @@ function par = parameter()
     % 边界性质
     par.boundaryVelocity = 1;
 
+    %% 
+
     % 导出量，步进参量
     par.dx = par.xTotal / par.Nx;
     par.dy = par.yTotal / par.Ny;
     par.dt = par.timeTotal / par.Nt;
 
     % 系统雷诺数
-    par.Re = par.U_lid * par.xTotal / par.nu;
+    par.Re = par.boundaryVelocity * par.xTotal / par.nu;
 end

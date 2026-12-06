@@ -1,7 +1,8 @@
 function poissonSolver(pressure, b, dx, dy, workingPrecession)
 
-    % 更新 pressure，pressure (Nx+2, Ny+2, 2), 更新以后第三指标应该赋值成一样的
-    
+    pressure = repmat(pressure, 1, 1, 2);
+
+    % 更新 pressure，pressure (Nx+2, Ny+2, 2), 更新以后第三指标应该赋值成一样的   
     bNorm = norm(b(:));
     if bNorm == 0
         bNorm = 1;
@@ -29,7 +30,7 @@ function poissonSolver(pressure, b, dx, dy, workingPrecession)
 
         n = n + 1;
         LaplacePressure = (pressure(2:end-1, 1:end-2, currentIndex) + pressure(2:end-1, 3:end, currentIndex) - 2 * pressure(2:end-1, 2:end-1, currentIndex)) / (dy^2) ...
-        + (U\pressure(1:end-2, 2:end-1, currentIndex) + pressure(3:end, 2:end-1, currentIndex) - 2 * pressure(2:end-1, 2:end-1, currentIndex)) / (dx^2) - b;
+        + (pressure(1:end-2, 2:end-1, currentIndex) + pressure(3:end, 2:end-1, currentIndex) - 2 * pressure(2:end-1, 2:end-1, currentIndex)) / (dx^2) - b;
 
         currentError = norm(LaplacePressure(:)) / bNorm;
     end
@@ -42,5 +43,5 @@ function poissonSolver(pressure, b, dx, dy, workingPrecession)
         historyIndex = 2;
     end
 
-    pressure(:, :, historyIndex) = pressure(:, :, currentIndex);
+    pressure = pressure(:, :, currentIndex);
 end
