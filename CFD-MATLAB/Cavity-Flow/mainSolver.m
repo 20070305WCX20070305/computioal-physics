@@ -10,8 +10,26 @@ par = parameter();
 xPosition = linspace(0, par.xTotal, par.Nx + 2);
 yPosition = linspace(0, par.yTotal, par.Ny + 2);
 
-cacheU = repmat(U, 1, 1, par.Nt + 1);
-cacheV = repmat(V, 1, 1, par.Nt + 1);
+%% 数据保存
+
+if ~exist('data', 'dir')
+    mkdir('data');
+end
+
+
+fileName = "data/results1.mat";
+n = 1;
+while (exist(fileName, 'file'))
+    fileName = sprintf("data/results%d.mat", n);
+    n = n + 1;    
+end
+
+
+save(fileName, 'par', '-v7.3');
+file = matfile(fileName, 'Writable', true);
+file.memoryU(par.Nx+2, par.Ny+2, par.Nt) = 0;
+file.memoryV(par.Nx+2, par.Ny+2, par.Nt) = 0;
+file.memoryPressure(par.Nx+2, par.Ny+2, par.Nt) = 0;
 
 %% 主求解器：... -> 压力修正 --> 速度步进 -> ... 
 
@@ -24,40 +42,13 @@ for n = 1:par.Nt
 
     [U, V] = velocity.stepVelocity(U, V, partialUx, partialUy, partialVx, partialVy, Pressure, par.dx, par.dy, par.dt, par.rho, par.nu);
 
-    cacheU(:, :, n+1) = U;
-    cacheV(:, :, n+1) = V;
-end
-
-%% 数据保存
-
-if ~exist('data', 'dir')
-    mkdir('data');
-end
-
-if par.saveDataBool
-    fileName = "data/results.mat";
-    n = 1;
-    while (exist(fileName, 'file'))
-        fileName = sprintf("data/results%d.mat", n);
-        n = n + 1;
+    file.memoryU(:, :, n) = U;
+    file.memoryV(:, :, n) = V;
+    file.memoryPressure(:, :, n) = Pressure;
+    
+    if mod(n, 100) == 0
+        disp(n);
     end
-
-    save(fileName, "cacheU", "cacheV", "par");
 end
 
-fprintf('数据保存成功！');
-
-%% 可视化输出 建议后续独立成组，方便直接运行mat文件
-
-if par.plotMode ~= "close"
-    plotFunction = imagesc(xPosition, yPosition, zeros(par.Nx + 2, par.Ny + 2));
-    clim([par.colorMin, par.colorMax]);
-    colormap(par.colorMap);
-    colorbar;
-    axis image tight;
-end
-
-for n = 1:par.Nt+1
-    currentTime = par.dt * n;
-    visualization.plotLive(cacheU(:, :, n), cacheV(:, :, n), plotFunction, par.plotMode, currentTime, par.timeTotal);
-end
+fprintf("数据已经保存: %s", fileName);

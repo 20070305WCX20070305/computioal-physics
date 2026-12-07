@@ -2,10 +2,10 @@ function par = parameter()
     % 网格构建参数与时间模拟参数
     par.xTotal = 1;
     par.yTotal = 1;
-    par.timeTotal = 3; 
+    par.timeTotal = 5; 
 
-    par.Nx = 100;
-    par.Ny = 100;
+    par.Nx = 50;
+    par.Ny = 50;
     par.Nt = 1000;
 
     % Poisson 方程求解
